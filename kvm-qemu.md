@@ -40,7 +40,7 @@ sudo mkdir -p /path/to/dir-1
 sudo chown -R $USER:$USER /path/to/dir-2
 ```
 
-# Create Microsoft Windows Virtual Machine
+## Create Microsoft Windows Virtual Machine
 ```bash
 sudo virt-install \
   --name=win11 \
@@ -62,6 +62,10 @@ sudo virt-install \
   --clock timer.name=pit \
   --clock timer.name=hpet,timer.present=no \
   --clock timer.name=hypervclock,timer.present=yes
+```
+# Start win11
+```bash
+sudo virsh start win11
 ```
 
 # Create Ubuntu Server Virtual Machine
