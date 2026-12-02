@@ -1,6 +1,6 @@
 # Install QEMU / KVM / Libvirt
 ```bash
-sudo pacman -S --needed \
+sudo pacman -Syu --needed \
   qemu-full \
   libvirt \
   virt-install \
