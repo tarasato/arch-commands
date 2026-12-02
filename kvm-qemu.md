@@ -172,3 +172,8 @@ qemu-system-x86_64 --version
 ```bash
 virt-install --version
 ```
+### If the Default Network is not yet active
+```bash
+sudo virsh net-start default
+sudo virsh net-autostart default
+```
