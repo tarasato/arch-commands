@@ -1,14 +1,12 @@
 # Install QEMU / KVM / Libvirt
 ```bash
-sudo pacman -Syu --needed \
+sudo pacman -S --needed \
   qemu-full \
   libvirt \
   virt-install \
   virt-manager \
   virt-viewer \
   dnsmasq \
-  bridge-utils \
-  virt-top \
   libosinfo \
   edk2-ovmf \
   swtpm \
