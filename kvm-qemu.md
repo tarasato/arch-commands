@@ -55,7 +55,7 @@ sudo virt-install \
   --boot uefi,cdrom,menu=off \
   --tpm model=tpm-tis,backend.version=2.0 \
   --graphics spice \
-  --input tablet \
+  --input tablet,bus=usb \
   --virt-type kvm \
   --clock offset=localtime \
   --clock timer.name=rtc \
