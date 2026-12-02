@@ -10,7 +10,8 @@ sudo pacman -Syu --needed \
   libosinfo \
   edk2-ovmf \
   swtpm \
-  dmidecode
+  dmidecode \
+  iproute2
 ```
 
 # Add user to group
