@@ -1,0 +1,19 @@
+pkgname=webull-desktop
+pkgver=9.15.1
+pkgrel=1
+pkgdesc="Webull Desktop (repackaged from the official .deb)"
+arch=('x86_64')
+url="https://www.webull.com"
+license=('custom')
+depends=('libcurl-gnutls')
+options=('!strip' '!debug')
+source=("webull-$pkgver.deb::https://u1sweb.webullfintech.com/us/Webull%20Desktop_9.15.1_9100000100_global_x64signed_g7q76hltrqip.deb") # ไฟล์ต้นทาง (วางไว้ข้าง PKGBUILD หรือเป็น URL ก็ได้)
+sha256sums=('fa51452198d68dd09698fc4a92661991b1fb4de579a11c3be8b881f31b2dee9e')
+
+package() {
+
+  bsdtar -xf "$srcdir/data.tar.xz" -C "$pkgdir"
+
+  install -d "$pkgdir/usr/bin"
+  ln -s /usr/local/WebullDesktop/WebullDesktop "$pkgdir/usr/bin/webull-desktop"
+}
