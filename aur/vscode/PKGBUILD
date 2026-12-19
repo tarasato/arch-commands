@@ -1,0 +1,52 @@
+pkgname=visualstudiocode
+pkgver=1.151.1
+pkgrel=1
+pkgdesc="Visual Studio Code (official Microsoft build)"
+arch=('x86_64')
+url="https://code.visualstudio.com"
+license=('custom')
+depends=('libxkbfile' 'libsecret' 'nss' 'gtk3' 'alsa-lib')
+optdepends=('xdg-utils: open links and folders from inside the app')
+provides=('code')
+conflicts=('code')
+options=('!strip' '!debug')
+source=("code-$pkgver.tar.gz::https://update.code.visualstudio.com/$pkgver/linux-x64/stable")
+sha256sums=('c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255')
+
+package() {
+
+  install -d "$pkgdir/opt/vscode"
+  cp -a "$srcdir/VSCode-linux-x64/." "$pkgdir/opt/vscode/"
+
+  chmod 4755 "$pkgdir/opt/vscode/chrome-sandbox"
+
+  install -d "$pkgdir/usr/bin"
+  ln -s /opt/vscode/bin/code "$pkgdir/usr/bin/code"
+
+  install -Dm644 "$srcdir/VSCode-linux-x64/resources/app/resources/linux/code.png" \
+    "$pkgdir/usr/share/pixmaps/visualstudiocode.png"
+
+  install -d "$pkgdir/usr/share/applications"
+  cat > "$pkgdir/usr/share/applications/visualstudiocode.desktop" <<'DESKTOP'
+[Desktop Entry]
+Name=Visual Studio Code
+Comment=Code Editing. Redefined.
+GenericName=Text Editor
+Exec=/usr/bin/code %F
+Icon=visualstudiocode
+Type=Application
+StartupNotify=false
+StartupWMClass=Code
+Categories=TextEditor;Development;IDE;
+MimeType=text/plain;application/x-code-workspace;
+Actions=new-empty-window;
+
+[Desktop Action new-empty-window]
+Name=New Empty Window
+Exec=/usr/bin/code --new-window %F
+Icon=visualstudiocode
+DESKTOP
+
+  install -Dm644 "$srcdir/VSCode-linux-x64/resources/app/LICENSE.rtf" \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE.rtf"
+}
