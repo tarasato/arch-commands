@@ -1,12 +1,18 @@
 pkgname=visualstudiocode
 pkgver=1.151.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Visual Studio Code (official Microsoft build)"
 arch=('x86_64')
 url="https://code.visualstudio.com"
 license=('custom')
-depends=('libxkbfile' 'libsecret' 'nss' 'gtk3' 'alsa-lib')
-optdepends=('xdg-utils: open links and folders from inside the app')
+# lsof: terminal splitting · libxss/libnotify: Electron runtime · xdg-utils: open links
+depends=('libxkbfile' 'gnupg' 'gtk3' 'libsecret' 'nss' 'gcc-libs' 'libnotify' 'libxss' 'glibc'
+         'lsof' 'shared-mime-info' 'xdg-utils' 'alsa-lib')
+optdepends=('glib2: move to trash'
+            'libdbusmenu-glib: KDE global menu'
+            'org.freedesktop.secrets: Settings Sync'
+            'bubblewrap: agent host sandboxing'
+            'socat: agent host sandboxing')
 provides=('code')
 conflicts=('code')
 options=('!strip' '!debug')
@@ -18,7 +24,8 @@ package() {
   install -d "$pkgdir/opt/vscode"
   cp -a "$srcdir/VSCode-linux-x64/." "$pkgdir/opt/vscode/"
 
-  chmod 4755 "$pkgdir/opt/vscode/chrome-sandbox"
+  # no setuid: Electron uses unprivileged user namespaces (enabled on Arch kernels)
+  chmod u-s "$pkgdir/opt/vscode/chrome-sandbox"
 
   install -d "$pkgdir/usr/bin"
   ln -s /opt/vscode/bin/code "$pkgdir/usr/bin/code"
